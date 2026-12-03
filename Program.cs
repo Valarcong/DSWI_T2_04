@@ -1,5 +1,6 @@
 
 using DSWI_T2_04.Data;
+using DSWI_T2_04.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,6 +14,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
         builder.Configuration.GetConnectionString("DefaultConnection")
     )
 );
+
+builder.Services.AddScoped<IStudentRegistrationRepository, StudentRegistrationRepository>();
 
 var app = builder.Build();
 
