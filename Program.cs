@@ -1,6 +1,7 @@
 
 using DSWI_T2_04.Data;
 using DSWI_T2_04.Repositories;
+using DSWI_T2_04.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -15,7 +16,17 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     )
 );
 
-builder.Services.AddScoped<IStudentRegistrationRepository, StudentRegistrationRepository>();
+// Inyección de dependencias del Repository
+builder.Services.AddScoped<
+    IStudentRegistrationRepository,
+    StudentRegistrationRepository
+>();
+
+// Inyección de dependencias del Service
+builder.Services.AddScoped<
+    IStudentService,
+    StudentService
+>();
 
 var app = builder.Build();
 
