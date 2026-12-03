@@ -2,12 +2,6 @@ create database bdacademia;
 
 use bdacademia;
 
-CREATE DATABASE bdacademia;
-GO
-
-USE bdacademia;
-GO
-
 -- Crear la tabla Students
 CREATE TABLE Students (
     Id INT IDENTITY(1,1) PRIMARY KEY,
