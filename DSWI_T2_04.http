@@ -1,0 +1,6 @@
+@DSWI_T2_04_HostAddress = http://localhost:5172
+
+GET {{DSWI_T2_04_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
