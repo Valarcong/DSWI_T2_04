@@ -1,6 +1,34 @@
+
 @DSWI_T2_04_HostAddress = http://localhost:5172
 
-GET {{DSWI_T2_04_HostAddress}}/weatherforecast/
+GET {{DSWI_T2_04_HostAddress}}/api/Courses
 Accept: application/json
+
+###
+
+GET {{DSWI_T2_04_HostAddress}}/api/Courses/1
+Accept: application/json
+
+###
+
+POST {{DSWI_T2_04_HostAddress}}/api/Courses
+Content-Type: application/json
+
+{
+    "name": "Base de Datos",
+    "credit": 4,
+    "description": "Fundamentos de SQL Server"
+}
+
+###
+
+PUT {{DSWI_T2_04_HostAddress}}/api/Courses/4
+Content-Type: application/json
+
+{
+    "name": "Base de Datos Avanzada",
+    "credit": 5,
+    "description": "Consultas avanzadas en SQL Server"
+}
 
 ###

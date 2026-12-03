@@ -1,4 +1,3 @@
-
 using DSWI_T2_04.Data;
 using DSWI_T2_04.Repositories;
 using DSWI_T2_04.Services;
@@ -6,27 +5,22 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Configurar controladores y vistas MVC
 builder.Services.AddControllersWithViews();
 
-// Configurar conexión a base de datos
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection")
     )
 );
 
-// Inyección de dependencias del Repository
-builder.Services.AddScoped<
-    IStudentRegistrationRepository,
-    StudentRegistrationRepository
->();
+builder.Services.AddScoped<IStudentRegistrationRepository,
+    StudentRegistrationRepository>();
 
-// Inyección de dependencias del Service
-builder.Services.AddScoped<
-    IStudentService,
-    StudentService
->();
+builder.Services.AddScoped<IStudentService, StudentService>();
+
+builder.Services.AddScoped<ICourseRepository, CourseRepository>();
+
+builder.Services.AddScoped<ICourseService, CourseService>();
 
 var app = builder.Build();
 
